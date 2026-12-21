@@ -1,6 +1,30 @@
-# Project notes
+<!-- LOVABLE:BEGIN -->
+> [!IMPORTANT]
+> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
+> published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it rewrites history on Lovable's side and the
+> user will likely lose their project history.
+>
+> Commits you push to the connected branch sync back to Lovable and show up in
+> the editor, so keep the branch in a working state.
 
-- The app is an Expo phone app under `expo/` (iPhone and Android); there is no web app. Why: the user asked for a phone app.
-- 3D is drawn only through `Scene3D` from `@/components/three`, following the `expo-3d` skill; read that skill before any change to a 3D scene. Why: other 3D stacks do not run on the phone.
-- Portfolio content lives in `expo/lib/profile.ts` and block colours, letters and pile layout in `expo/lib/blocks.ts`; screens read from them and hold no content of their own. Why: one place to update the CV.
-- Every `Scene3D` ships a poster per appearance in `expo/assets/`, matching the live scene. Why: Quick view and Expo Go show the poster, not the scene.
+## What Lovable manages
+
+Rules outside this block are the project's own. Change the pieces below in
+Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
+connected, `send_message` asks Lovable to do it; otherwise ask the user to
+use the editor.
+
+- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
+  Ask Lovable to change the schema.
+- **Generated files.** Do not edit a file whose header says it is automatically
+  generated.
+- **AI gateway.** Keep model calls on Lovable's gateway, and keep
+  `LOVABLE_API_KEY` out of browser code.
+- **Connectors.** Lovable provides native connectors. `list_connectors` shows
+  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
+  connector is enabled, calls go through the connector gateway and need
+  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
+  own key and store it in Secrets.
+- **Secrets.** Lovable manages them. Do not put secret values in the repo.
+<!-- LOVABLE:END -->
