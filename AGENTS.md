@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+# Project notes
+
+- The portfolio the user works on is the website in `src/` (TanStack Start); the earlier Expo phone app stays in `expo/` untouched unless asked. Why: the user switched to a website, and apps cannot be removed.
+- The website's 3D journey (`src/journey/`) is built on three.js with the `3d-game` skill. Before any change to the scene, its rendering or its performance, small fixes included, read that skill when it is in your skill list. Why: flicker, freezes and lag in a three.js scene have causes that the obvious fix misses.
+- Website content lives in `src/content/profile.ts` and the career stations in `src/journey/stations.ts` (pure TypeScript, tested); the scene loads client-only behind `ClientOnly` + `React.lazy`. Why: the text must server-render while WebGL cannot.
+- In the phone app, 3D is drawn only through `Scene3D` from `@/components/three`, following the `expo-3d` skill; its content lives in `expo/lib/profile.ts`. Why: other 3D stacks do not run on the phone.
