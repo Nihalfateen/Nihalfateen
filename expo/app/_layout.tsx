@@ -1,7 +1,9 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import { Gabarito_800ExtraBold } from "@expo-google-fonts/gabarito/800ExtraBold";
 import Constants from "expo-constants";
+import { useFonts } from "expo-font";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
@@ -17,7 +19,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -57,6 +59,9 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const colors = useThemeColors();
+  // Headings fall back to the system face for the moment the font takes to load.
+  useFonts({ Gabarito_800ExtraBold });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -91,7 +96,20 @@ export default function RootLayout() {
                       headerShown: false,
                       ...platformStackOptions,
                     }}
-                  />
+                  >
+                    <Stack.Screen name="index" />
+                    <Stack.Screen
+                      name="project/[id]"
+                      options={{
+                        headerShown: true,
+                        title: "",
+                        headerBackButtonDisplayMode: "minimal",
+                        headerShadowVisible: false,
+                        headerStyle: Platform.OS === "web" ? { backgroundColor: colors.background } : undefined,
+                        contentStyle: { backgroundColor: colors.background },
+                      }}
+                    />
+                  </Stack>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>
