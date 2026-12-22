@@ -79,7 +79,7 @@ export function Chip({ position }: At) {
         {lanes.map((y) => (
           <mesh key={`h${y}`} position={[y < 0 ? -0.9 : 0.9, y, 0.056]}>
             <planeGeometry args={[0.42, 0.025]} />
-            <meshStandardMaterial ref={y === 0 ? traces : undefined} color={C.sky} emissive={C.sky} emissiveIntensity={1.4} toneMapped={false} />
+            <meshStandardMaterial ref={y === 0 ? traces : null} color={C.sky} emissive={C.sky} emissiveIntensity={1.4} toneMapped={false} />
           </mesh>
         ))}
         {lanes.map((x) => (
